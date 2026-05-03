@@ -34,6 +34,7 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#apartments">Apartments</a></li>
+                <li><a href="#amenities">Amenities</a></li>
                 <li><a href="#gallery">Gallery</a></li>
                 <li><a href="#location">Location</a></li>
                 <li><a href="#contact" class="nav-cta">Book Now</a></li>
@@ -60,10 +61,10 @@
                 <a href="#apartments" class="btn btn-secondary">View Apartments</a>
             </div>
         </div>
-        <div class="scroll-indicator">
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
             <div class="mouse"></div>
             <span>Scroll</span>
-        </div>
+        </a>
     </section>
 
     <!-- About Section -->
@@ -123,6 +124,58 @@
                     </div>
                     <h3>Secure Privacy</h3>
                     <p>Located in a quiet, secure neighborhood, ensuring you can work or rest without interruption.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">Included Comforts</span>
+                <h2 class="section-title">Everything You Need for an Easy Stay</h2>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-item animate-on-scroll">
+                    <div class="amenity-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>High-Speed Wi-Fi</h3>
+                    <p>Stay connected for work, streaming, and keeping in touch while you are in Kabwe.</p>
+                </div>
+                <div class="amenity-item animate-on-scroll" style="transition-delay: 0.05s;">
+                    <div class="amenity-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>Air Conditioning</h3>
+                    <p>Cool, comfortable rooms designed for relaxed evenings and restful sleep.</p>
+                </div>
+                <div class="amenity-item animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="amenity-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Equipped Kitchen</h3>
+                    <p>Prepare meals at your own pace with the convenience of a private kitchen.</p>
+                </div>
+                <div class="amenity-item animate-on-scroll" style="transition-delay: 0.15s;">
+                    <div class="amenity-icon"><i class="fas fa-car"></i></div>
+                    <h3>Private Parking</h3>
+                    <p>Secure parking on the premises for guests travelling with their own vehicle.</p>
+                </div>
+                <div class="amenity-item animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="amenity-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Secure Premises</h3>
+                    <p>A quiet residential setting with security for peace of mind during your stay.</p>
+                </div>
+                <div class="amenity-item animate-on-scroll" style="transition-delay: 0.25s;">
+                    <div class="amenity-icon"><i class="fas fa-shirt"></i></div>
+                    <h3>Laundry Support</h3>
+                    <p>Helpful laundry and cleaning support available on request for longer stays.</p>
+                </div>
+                <div class="amenity-item animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="amenity-icon"><i class="fas fa-bed"></i></div>
+                    <h3>Premium Linens</h3>
+                    <p>Comfortable bedding and fresh finishes that make the apartment feel like home.</p>
+                </div>
+                <div class="amenity-item animate-on-scroll" style="transition-delay: 0.35s;">
+                    <div class="amenity-icon"><i class="fas fa-broom"></i></div>
+                    <h3>Cleaning Services</h3>
+                    <p>Cleaning support keeps your space fresh, practical, and ready for everyday living.</p>
                 </div>
             </div>
         </div>
@@ -209,9 +262,15 @@
             <h2 class="section-title">Guest Experiences</h2>
             <div class="testimonial-slider">
                 <div class="testimonial-item active">
-                    <div class="stars">★★★★★</div>
+                    <div class="stars" aria-label="5 star review">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
                     <p>"A hidden gem in Kabwe. The apartment was spotless, modern, and much more comfortable than any hotel I've stayed at in the area. Highly recommended for business trips."</p>
-                    <span class="guest-name">— Chileshe M.</span>
+                    <span class="guest-name">- Chileshe M.</span>
                 </div>
                 <!-- Additional testimonials will be cycled via JS -->
             </div>
@@ -282,13 +341,32 @@
                         <div class="form-group">
                             <input type="text" id="name" name="name" placeholder="Your Name" required>
                         </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" placeholder="Email Address" required>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkin">Check-in Date</label>
+                                <input type="date" id="checkin" name="checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout">Check-out Date</label>
+                                <input type="date" id="checkout" name="checkout" required>
+                            </div>
                         </div>
                         <div class="form-group">
-                            <textarea id="message" name="message" placeholder="Tell us about your stay (Dates, Number of guests)" required></textarea>
+                            <label for="guests">Number of Guests</label>
+                            <input type="number" id="guests" name="guests" min="1" max="12" value="1" required>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Send Inquiry</button>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Any special requests or extra details?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send via WhatsApp</button>
                         <div id="form-status"></div>
                     </form>
                 </div>
@@ -337,6 +415,17 @@
             </div>
         </div>
     </footer>
+
+    <a
+        href="https://wa.me/260977593138?text=Hello%20Maneya%20Apartments%2C%20I%27d%20like%20to%20book%20a%20stay."
+        class="floating-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Maneya Apartments on WhatsApp"
+    >
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span>WhatsApp</span>
+    </a>
 
     <!-- Custom JS -->
     <script src="script.js"></script>

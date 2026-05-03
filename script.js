@@ -88,16 +88,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 7. Testimonial Slider
     const testimonials = [
-        { text: "A hidden gem in Kabwe. The apartment was spotless and modern.", name: "Chileshe M." },
-        { text: "Perfect for family stays. Excellent security and helpful staff.", name: "Sarah J." },
-        { text: "The best value for money in town. Luxury finishes throughout.", name: "David K." }
+        { text: "A hidden gem in Kabwe. The apartment was spotless, modern, and much more comfortable than any hotel I've stayed at in the area.", name: "Chileshe M." },
+        { text: "Perfect for family stays. The rooms were spacious, the area felt safe, and the staff were very helpful.", name: "Sarah J." },
+        { text: "The best value for money in town. Luxury finishes throughout and everything we needed was already there.", name: "David K." },
+        { text: "I stayed for work and loved how quiet it was. Reliable Wi-Fi, comfortable bedding, and easy access around Kabwe.", name: "Brian M." },
+        { text: "The kitchen made our stay so convenient. We could cook, relax, and enjoy the privacy of a real apartment.", name: "Grace N." },
+        { text: "Clean rooms, secure parking, and a peaceful neighborhood. It felt safe and well looked after from arrival to check-out.", name: "Patrick S." },
+        { text: "Beautiful place for a short stay. The apartment looked exactly like the photos and the booking process was simple.", name: "Natasha C." },
+        { text: "Great location behind Urban Bliss. The apartment was neat, modern, and ideal for visiting family in Kabwe.", name: "Mumba K." }
     ];
     let currentT = 0;
     const tSlider = document.querySelector('.testimonial-slider');
     function updateT() {
         if (!tSlider) return;
         const item = testimonials[currentT];
-        tSlider.innerHTML = `<div class="testimonial-item active"><div class="stars">★★★★★</div><p>"${item.text}"</p><span class="guest-name">— ${item.name}</span></div>`;
+        tSlider.innerHTML = `
+            <div class="testimonial-item active">
+                <div class="stars" aria-label="5 star review">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"${item.text}"</p>
+                <span class="guest-name">- ${item.name}</span>
+            </div>
+        `;
         currentT = (currentT + 1) % testimonials.length;
     }
     setInterval(updateT, 5000);
@@ -116,19 +133,54 @@ document.addEventListener('DOMContentLoaded', () => {
     const formStatus = document.getElementById('form-status');
 
     if (contactForm) {
+        const whatsappNumber = '260977593138';
+        const formatDate = (value) => {
+            if (!value) return 'Not specified';
+
+            const [year, month, day] = value.split('-').map(Number);
+            return new Intl.DateTimeFormat('en-ZM', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            }).format(new Date(year, month - 1, day));
+        };
+
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const btn = contactForm.querySelector('button');
-            btn.innerText = 'Sending...';
+            const formData = new FormData(contactForm);
+            const checkin = formData.get('checkin');
+            const checkout = formData.get('checkout');
+
+            if (checkin && checkout && checkout <= checkin) {
+                formStatus.textContent = 'Please choose a check-out date after your check-in date.';
+                formStatus.className = 'error';
+                return;
+            }
+
+            const bookingMessage = [
+                'Hello Maneya Apartments, I would like to book a stay.',
+                '',
+                `Name: ${formData.get('name')}`,
+                `Email: ${formData.get('email')}`,
+                `Phone: ${formData.get('phone')}`,
+                `Check-in: ${formatDate(checkin)}`,
+                `Check-out: ${formatDate(checkout)}`,
+                `Guests: ${formData.get('guests')}`,
+                `Details: ${formData.get('message') || 'No extra details'}`
+            ].join('\n');
+
+            btn.innerText = 'Opening WhatsApp...';
             btn.disabled = true;
+            formStatus.textContent = 'Opening WhatsApp with your booking details.';
+            formStatus.className = 'success';
+
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(bookingMessage)}`, '_blank', 'noopener,noreferrer');
 
             setTimeout(() => {
-                formStatus.innerHTML = 'Thank you! Your message has been sent.';
-                formStatus.className = 'success';
-                contactForm.reset();
-                btn.innerText = 'Send Inquiry';
+                btn.innerText = 'Send via WhatsApp';
                 btn.disabled = false;
-            }, 2000);
+            }, 800);
         });
     }
 });
